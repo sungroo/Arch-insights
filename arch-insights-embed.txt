@@ -1,0 +1,193 @@
+﻿<iframe src="https://www.bing.com" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css&quot;&gt;
+    &lt;style&gt;
+        :root {
+            --mcmaster-maroon: #7A003C;
+            --mcmaster-gold: #FDBF57;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-400: #94a3b8;
+            --slate-600: #475569;
+            --slate-900: #0f172a;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; overflow: hidden; height: 100%; font-family: 'Segoe UI', Arial, sans-serif; background: #fff; }
+
+        .app { display: flex; height: 100vh; }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            width: 232px; flex-shrink: 0;
+            background: var(--mcmaster-maroon);
+            display: flex; flex-direction: column; color: white;
+        }
+        .brand { padding: 18px 20px 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .brand-logo { display: block; width: 100%; max-width: 160px; height: auto; margin-bottom: 6px; }
+        .brand-sub { font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.5; margin: 0; }
+        .nav { flex: 1; padding: 10px 0; }
+        .nav-label {
+            font-size: 9px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; opacity: 0.4; padding: 10px 20px 4px;
+        }
+        .nav-btn {
+            display: flex; align-items: center; gap: 10px;
+            width: 100%; padding: 10px 20px;
+            background: none; border: none; border-left: 3px solid transparent;
+            color: white; font-size: 13px; font-weight: 600;
+            opacity: 0.65; cursor: pointer; text-align: left;
+            transition: opacity 0.15s, background 0.15s;
+        }
+        .nav-btn:hover { opacity: 0.9; background: rgba(255,255,255,0.06); }
+        .nav-btn.active { opacity: 1; background: rgba(255,255,255,0.1); border-left-color: var(--mcmaster-gold); }
+        .nav-btn i { width: 16px; font-size: 12px; }
+        .sidebar-footer { padding: 12px 20px; background: rgba(0,0,0,0.15); font-size: 9px; opacity: 0.6; }
+
+        /* ── Main ── */
+        .main { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+        .panel { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+        .panel.active { display: flex; }
+
+        /* ── Power BI embed ── */
+        .embed-frame { width: 100%; flex: 1; border: none; display: block; }
+
+        /* ── Report page tabs ── */
+        .report-tabs {
+            display: flex; gap: 2px; flex-wrap: nowrap; overflow-x: auto;
+            padding: 7px 14px 0; border-bottom: 2px solid var(--slate-200);
+            background: white; flex-shrink: 0;
+        }
+        .report-tab {
+            padding: 6px 13px; font-size: 11.5px; font-weight: 600;
+            color: var(--slate-600); background: transparent;
+            border: none; border-bottom: 2px solid transparent;
+            margin-bottom: -2px; cursor: pointer;
+            border-radius: 4px 4px 0 0; white-space: nowrap;
+            transition: color 0.15s, border-color 0.15s;
+        }
+        .report-tab:hover { color: var(--mcmaster-maroon); background: var(--slate-50); }
+        .report-tab.active { color: var(--mcmaster-maroon); border-bottom-color: var(--mcmaster-maroon); }
+
+        /* ── Placeholder ── */
+        .placeholder {
+            flex: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 12px; color: var(--slate-400); padding: 40px; text-align: center;
+        }
+        .placeholder i { font-size: 36px; opacity: 0.25; }
+        .placeholder strong { font-size: 15px; color: #334155; }
+        .placeholder p { margin: 0; font-size: 12.5px; max-width: 280px; line-height: 1.5; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;app&quot;&gt;
+    &lt;aside class=&quot;sidebar&quot;&gt;
+        &lt;div class=&quot;brand&quot;&gt;
+            &lt;img src=&quot;https://mcmasteru365.sharepoint.com/sites/AdvanceSystemsTeam/SiteAssets/ArchInsights/arch-insights.png&quot;
+                 class=&quot;brand-logo&quot; alt=&quot;Arch Insights&quot;
+                 onerror=&quot;this.style.display='none'; document.getElementById('brand-text').style.display='block'&quot;&gt;
+            &lt;div id=&quot;brand-text&quot; style=&quot;display:none; font-size:18px; font-weight:800; letter-spacing:-0.5px;&quot;&gt;
+                ARCH&lt;span style=&quot;color:var(--mcmaster-gold)&quot;&gt;INSIGHTS&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;p class=&quot;brand-sub&quot;&gt;University Advancement&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;nav class=&quot;nav&quot;&gt;
+            &lt;div class=&quot;nav-label&quot;&gt;Intelligence&lt;/div&gt;
+            &lt;button class=&quot;nav-btn active&quot; onclick=&quot;show('exec', this)&quot;&gt;
+                &lt;i class=&quot;fas fa-chart-pie&quot;&gt;&lt;/i&gt; Executive Dashboard
+            &lt;/button&gt;
+            &lt;div class=&quot;nav-label&quot;&gt;Departments&lt;/div&gt;
+            &lt;button class=&quot;nav-btn&quot; onclick=&quot;show('donor_relations', this)&quot;&gt;
+                &lt;i class=&quot;fas fa-handshake&quot;&gt;&lt;/i&gt; Donor Relations
+            &lt;/button&gt;
+            &lt;button class=&quot;nav-btn&quot; onclick=&quot;show('annual_giving', this)&quot;&gt;
+                &lt;i class=&quot;fas fa-donate&quot;&gt;&lt;/i&gt; Annual Giving
+            &lt;/button&gt;
+            &lt;button class=&quot;nav-btn&quot; onclick=&quot;show('alumni', this)&quot;&gt;
+                &lt;i class=&quot;fas fa-user-graduate&quot;&gt;&lt;/i&gt; Alumni Engagement
+            &lt;/button&gt;
+            &lt;button class=&quot;nav-btn&quot; onclick=&quot;show('pipeline', this)&quot;&gt;
+                &lt;i class=&quot;fas fa-funnel-dollar&quot;&gt;&lt;/i&gt; Donor Pipeline
+            &lt;/button&gt;
+        &lt;/nav&gt;
+        &lt;div class=&quot;sidebar-footer&quot;&gt;
+            &lt;div style=&quot;font-weight:700;opacity:0.8;margin-bottom:2px;&quot;&gt;UA ANALYTICS CONSOLE&lt;/div&gt;
+            &lt;div&gt;Version 1.0.4-MVP&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/aside&gt;
+
+    &lt;main class=&quot;main&quot;&gt;
+
+        &lt;!-- Executive Dashboard --&gt;
+        &lt;div id=&quot;exec&quot; class=&quot;panel active&quot;&gt;
+            &lt;div class=&quot;placeholder&quot;&gt;
+                &lt;i class=&quot;fas fa-chart-pie&quot;&gt;&lt;/i&gt;
+                &lt;strong&gt;Executive Dashboard&lt;/strong&gt;
+                &lt;p&gt;Advancement performance report coming soon.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Donor Relations --&gt;
+        &lt;div id=&quot;donor_relations&quot; class=&quot;panel&quot;&gt;
+            &lt;div class=&quot;placeholder&quot;&gt;
+                &lt;i class=&quot;fas fa-handshake&quot;&gt;&lt;/i&gt;
+                &lt;strong&gt;Donor Relations&lt;/strong&gt;
+                &lt;p&gt;Power BI report coming soon.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Annual Giving --&gt;
+        &lt;div id=&quot;annual_giving&quot; class=&quot;panel&quot;&gt;
+            &lt;div class=&quot;placeholder&quot;&gt;
+                &lt;i class=&quot;fas fa-donate&quot;&gt;&lt;/i&gt;
+                &lt;strong&gt;Annual Giving&lt;/strong&gt;
+                &lt;p&gt;Power BI report coming soon.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Alumni Engagement --&gt;
+        &lt;div id=&quot;alumni&quot; class=&quot;panel&quot;&gt;
+            &lt;iframe class=&quot;embed-frame&quot;
+                src=&quot;https://app.powerbi.com/reportEmbed?reportId=1e340b07-3726-4804-8219-079c3eb8255b&amp;groupId=df2fa8b4-a2ea-4d8c-b92f-063979ef3b60&amp;autoAuth=true&quot;
+                allowfullscreen=&quot;true&quot;
+                title=&quot;Alumni Engagement Report&quot;&gt;
+            &lt;/iframe&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Donor Pipeline --&gt;
+        &lt;div id=&quot;pipeline&quot; class=&quot;panel&quot;&gt;
+            &lt;div class=&quot;report-tabs&quot;&gt;
+                &lt;button class=&quot;report-tab active&quot; onclick=&quot;switchPage(this, '0fee9989622043fd9303')&quot;&gt;Pipeline Overview&lt;/button&gt;
+                &lt;button class=&quot;report-tab&quot; onclick=&quot;switchPage(this, '9cc3f9463c2f4c19a868')&quot;&gt;By Officer&lt;/button&gt;
+                &lt;button class=&quot;report-tab&quot; onclick=&quot;switchPage(this, '19ca68f0394949d0a35c')&quot;&gt;Close Date Timing&lt;/button&gt;
+                &lt;button class=&quot;report-tab&quot; onclick=&quot;switchPage(this, '863ea8d4625649b784b4')&quot;&gt;Activity FY26-FY27&lt;/button&gt;
+                &lt;button class=&quot;report-tab&quot; onclick=&quot;switchPage(this, '0d3bf443114b4e148a82')&quot;&gt;Export Detail&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;iframe id=&quot;pipeline-frame&quot; class=&quot;embed-frame&quot;
+                src=&quot;https://app.powerbi.com/reportEmbed?reportId=9fcee119-0229-4796-bd7d-e9f42a1b2283&amp;groupId=df2fa8b4-a2ea-4d8c-b92f-063979ef3b60&amp;autoAuth=true&amp;pageName=0fee9989622043fd9303&quot;
+                allowfullscreen=&quot;true&quot;
+                title=&quot;Donor Pipeline Report&quot;&gt;
+            &lt;/iframe&gt;
+        &lt;/div&gt;
+
+    &lt;/main&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function show(id, btn) {
+    document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+}
+var PL_BASE = 'https://app.powerbi.com/reportEmbed?reportId=9fcee119-0229-4796-bd7d-e9f42a1b2283&amp;groupId=df2fa8b4-a2ea-4d8c-b92f-063979ef3b60&amp;autoAuth=true&amp;pageName=';
+function switchPage(btn, page) {
+    document.querySelectorAll('.report-tab').forEach(function(t) { t.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('pipeline-frame').src = PL_BASE + page;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" width="100%" height="880" style="width:100%;height:880px;border:none;" allowfullscreen="true"></iframe>

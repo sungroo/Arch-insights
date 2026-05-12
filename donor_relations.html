@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Relations | Arch Insights</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --mcmaster-maroon: #7A003C;
+            --mcmaster-gold: #FDBF57;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-400: #94a3b8;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-900: #0f172a;
+            --green-500: #22c55e;
+            --green-100: #dcfce7;
+            --amber-500: #f59e0b;
+            --amber-100: #fef3c7;
+            --red-500: #ef4444;
+            --red-100: #fee2e2;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 28px 32px 32px;
+            background-color: white;
+            color: var(--slate-900);
+            min-height: 100vh;
+        }
+
+        /* ── Header ─────────────────────────────────────── */
+        .header-section {
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--slate-200);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .header-left {}
+
+        .dept-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--mcmaster-maroon);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--slate-900);
+        }
+
+        p.subtitle {
+            margin: 6px 0 0;
+            color: var(--slate-600);
+            font-size: 13px;
+            max-width: 560px;
+            line-height: 1.5;
+        }
+
+        .header-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .refresh-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--slate-100);
+            border: 1px solid var(--slate-200);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: var(--slate-600);
+            font-weight: 600;
+        }
+
+        .refresh-badge i { color: var(--green-500); font-size: 8px; }
+
+        .fiscal-label {
+            font-size: 10px;
+            color: var(--slate-400);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── KPI Cards ───────────────────────────────────── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--slate-50);
+            padding: 22px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--slate-200);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--mcmaster-maroon);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--mcmaster-gold);
+            box-shadow: 0 8px 24px rgba(122, 0, 60, 0.08);
+        }
+
+        .stat-card:hover::before { opacity: 1; }
+
+        .stat-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .stat-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--slate-600);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .stat-icon {
+            width: 32px; height: 32px;
+            background: rgba(122, 0, 60, 0.08);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--mcmaster-maroon);
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .stat-value {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--mcmaster-maroon);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-trend {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+
+        .trend-up { background: var(--green-100); color: #15803d; }
+        .trend-down { background: var(--red-100); color: #b91c1c; }
+        .trend-neutral { background: var(--amber-100); color: #92400e; }
+
+        .stat-baseline {
+            font-size: 10.5px;
+            color: var(--slate-400);
+            margin-left: 6px;
+        }
+
+        /* ── Main Content Layout ─────────────────────────── */
+        .content-container { display: block; }
+
+        .report-embed-wrapper {
+            width: 100%;
+            height: calc(100vh - 200px);
+            min-height: 520px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--slate-200);
+            background: var(--slate-50);
+            position: relative;
+        }
+
+        .report-embed-wrapper iframe {
+            width: 100%; height: 100%; border: none; display: block;
+        }
+
+        .embed-placeholder {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 12px; color: var(--slate-400);
+            font-size: 13px; text-align: center; padding: 32px;
+        }
+        .embed-placeholder i { font-size: 28px; color: var(--slate-200); }
+        .embed-placeholder code {
+            font-size: 11px; background: var(--slate-100);
+            padding: 2px 6px; border-radius: 4px; color: var(--mcmaster-maroon);
+        }
+        }
+
+        /* (side-pane styles removed — report now full-width) */
+            padding: 18px;
+            border-radius: 10px;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .action-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+
+        .action-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .action-card-icon {
+            width: 30px; height: 30px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .icon-maroon { background: rgba(122, 0, 60, 0.08); color: var(--mcmaster-maroon); }
+        .icon-gold   { background: rgba(253, 191, 87, 0.20); color: #92400e; }
+        .icon-blue   { background: #eff6ff; color: #1d4ed8; }
+
+        .action-card h4 {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--slate-900);
+        }
+
+        .action-card p {
+            font-size: 11.5px;
+            color: var(--slate-600);
+            margin: 0 0 12px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            background: var(--mcmaster-maroon);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-weight: 600;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .btn:hover { background: #5c002d; transform: translateY(-1px); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--mcmaster-maroon);
+            border: 1.5px solid var(--mcmaster-maroon);
+        }
+
+        .btn-outline:hover { background: rgba(122, 0, 60, 0.06); transform: translateY(-1px); }
+
+        /* ── Status List ─────────────────────────────────── */
+        .status-list {
+            list-style: none;
+            padding: 0; margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .status-list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--slate-700);
+            font-weight: 500;
+        }
+
+        .status-pill {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .pill-green { background: var(--green-100); color: #15803d; }
+        .pill-amber { background: var(--amber-100); color: #92400e; }
+        .pill-blue  { background: #dbeafe; color: #1d4ed8; }
+
+        /* ── Quick Links ─────────────────────────────────── */
+        .link-list {
+            list-style: none;
+            padding: 0; margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .link-list li a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--mcmaster-maroon);
+            text-decoration: none;
+            padding: 5px 0;
+            transition: gap 0.15s ease, opacity 0.15s ease;
+        }
+
+        .link-list li a:hover { gap: 12px; opacity: 0.8; }
+        .link-list li a i { font-size: 10px; }
+        .link-list li { border-bottom: 1px solid var(--slate-100); }
+        .link-list li:last-child { border-bottom: none; }
+
+        /* ── Page Footer ─────────────────────────────────── */
+        .page-footer {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid var(--slate-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .page-footer p {
+            margin: 0;
+            font-size: 10.5px;
+            color: var(--slate-400);
+        }
+
+        .page-footer strong { color: var(--slate-600); }
+    </style>
+</head>
+<body>
+
+    <!-- ══ HEADER ══════════════════════════════════════════════ -->
+    <div class="header-section">
+        <div class="header-left">
+            <div class="dept-badge">
+                <i class="fas fa-handshake"></i>
+                Department Analytics
+            </div>
+            <h1>Donor Relations</h1>
+            <p class="subtitle">
+                Stewardship pipeline tracking, donor lifecycle management, and retention intelligence
+                via Microsoft Fabric and Raiser's Edge NXT.
+            </p>
+        </div>
+        <div class="header-meta">
+            <div class="refresh-badge">
+                <i class="fas fa-circle"></i> Live &nbsp;·&nbsp; Synced 9:47 AM
+            </div>
+            <span class="fiscal-label">Fiscal Year 2024–25 &nbsp;·&nbsp; Q3</span>
+        </div>
+    </div>
+
+    <!-- ══ CONTENT AREA ═════════════════════════════════════════ -->
+    <div class="content-container">
+        <div class="report-embed-wrapper">
+            <!-- PASTE YOUR POWER BI EMBED URL BELOW -->
+            <!-- Replace the src with: https://app.powerbi.com/reportEmbed?reportId=YOUR_REPORT_ID&groupId=YOUR_WORKSPACE_ID&autoAuth=true&ctid=YOUR_TENANT_ID -->
+            <iframe
+                src="DONOR_RELATIONS_POWERBI_EMBED_URL"
+                allowfullscreen="true"
+                title="Donor Relations Report">
+            </iframe>
+            <div class="embed-placeholder" id="embed-placeholder-donor">
+                <i class="fas fa-chart-bar"></i>
+                <strong>Donor Relations Intelligence Report</strong>
+                <p style="margin:0; max-width:360px; line-height:1.5;">Power BI report will appear here once published.<br>Replace <code>DONOR_RELATIONS_POWERBI_EMBED_URL</code> in the source with your embed URL.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ PAGE FOOTER ══════════════════════════════════════════ -->
+    <div class="page-footer">
+        <p>Data sourced from <strong>Raiser's Edge NXT</strong> via <strong>Microsoft Fabric</strong> &nbsp;·&nbsp; Arch Insights v1.0.4-MVP</p>
+        <p>McMaster University Advancement &nbsp;·&nbsp; FY2024–25</p>
+    </div>
+
+</body>
+</html>
